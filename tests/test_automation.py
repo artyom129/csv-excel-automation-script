@@ -72,6 +72,7 @@ import pytest
 from openpyxl import load_workbook
 
 from csv_excel_automation import (
+    build_monthly_summary,
     build_product_summary,
     count_duplicates,
     load_data,
@@ -156,6 +157,25 @@ def test_product_summary_sorted_by_revenue():
     assert (mouse["Orders"], mouse["Units"], mouse["Revenue"]) == (2, 3, 60.0)
 
 
+def test_monthly_summary_groups_and_sorts_by_month():
+    clean = pd.DataFrame([
+        {"order_id": "1", "date": "2026-08-03", "total": 30.0},
+        {"order_id": "2", "date": "2026-07-15", "total": 10.0},
+        {"order_id": "3", "date": "2026-08-20", "total": 15.5},
+    ])
+    summary = build_monthly_summary(clean)
+
+    assert list(summary["Month"]) == ["2026-07", "2026-08"]
+    august = summary.iloc[1]
+    assert (august["Orders"], august["Revenue"], august["Average order value"]) == (2, 45.5, 22.75)
+
+
+def test_monthly_summary_handles_empty_input():
+    summary = build_monthly_summary(pd.DataFrame(columns=["order_id", "date", "total"]))
+    assert summary.empty
+    assert list(summary.columns) == ["Month", "Orders", "Revenue", "Average order value"]
+
+
 def test_load_data_reports_missing_file_and_columns(tmp_path):
     with pytest.raises(FileNotFoundError):
         load_data(tmp_path / "nope.csv")
@@ -184,7 +204,8 @@ def test_end_to_end_report(tmp_path):
     assert output.exists()
 
     wb = load_workbook(output)
-    assert wb.sheetnames == ["Dashboard", "Clean Data", "Invalid Rows", "By Product"]
+    assert wb.sheetnames == ["Dashboard", "Clean Data", "Invalid Rows",
+                             "By Product", "By Month"]
 
     dashboard = {row[0].value: row[1].value
                  for row in wb["Dashboard"].iter_rows(min_row=3, max_col=2)}
@@ -203,6 +224,12 @@ def test_end_to_end_report(tmp_path):
     assert invalid.max_row == 2
     assert len(wb["Dashboard"]._charts) == 1
     assert len(wb["By Product"]._charts) == 1
+
+    month = wb["By Month"]
+    assert [c.value for c in month[1]] == ["Month", "Orders", "Revenue",
+                                           "Average order value"]
+    assert [c.value for c in month[2]] == ["2026-07", 2, 111.0, 55.5]
+    assert len(month._charts) == 1
 
 
 def test_cli_success_and_failure(tmp_path, capsys):

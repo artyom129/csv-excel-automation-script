@@ -13,7 +13,7 @@ from pathlib import Path
 
 import pandas as pd
 from openpyxl import load_workbook
-from openpyxl.chart import BarChart, Reference
+from openpyxl.chart import BarChart, LineChart, Reference
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -29,7 +29,7 @@ EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 
 MONEY_FORMAT = "#,##0.00"
 DATE_FORMAT = "yyyy-mm-dd"
-MONEY_HEADERS = {"price", "total", "Revenue"}
+MONEY_HEADERS = {"price", "total", "Revenue", "Average order value"}
 MONEY_METRICS = {"Total revenue", "Average order value"}
 
 
@@ -187,6 +187,25 @@ def build_product_summary(clean_df: pd.DataFrame) -> pd.DataFrame:
     return summary[columns].reset_index(drop=True)
 
 
+def build_monthly_summary(clean_df: pd.DataFrame) -> pd.DataFrame:
+    """Orders, revenue and average order value per calendar month, oldest first."""
+    columns = ["Month", "Orders", "Revenue", "Average order value"]
+    if clean_df.empty:
+        return pd.DataFrame(columns=columns)
+
+    months = pd.to_datetime(clean_df["date"]).dt.strftime("%Y-%m")
+    summary = (
+        clean_df.assign(Month=months)
+        .groupby("Month")
+        .agg(Orders=("order_id", "count"), Revenue=("total", "sum"))
+        .reset_index()
+        .sort_values("Month")
+    )
+    summary["Revenue"] = summary["Revenue"].round(2)
+    summary["Average order value"] = (summary["Revenue"] / summary["Orders"]).round(2)
+    return summary[columns].reset_index(drop=True)
+
+
 # --------------------------------------------------------------------------
 # Excel export
 # --------------------------------------------------------------------------
@@ -202,6 +221,7 @@ def export_excel(
 
     dashboard_df = build_dashboard(clean_df, invalid_df, duplicates)
     product_df = build_product_summary(clean_df)
+    monthly_df = build_monthly_summary(clean_df)
 
     clean_out = clean_df.copy()
     clean_out["date"] = pd.to_datetime(clean_out["date"])
@@ -214,6 +234,7 @@ def export_excel(
         clean_out.to_excel(writer, sheet_name="Clean Data", index=False)
         invalid_out.to_excel(writer, sheet_name="Invalid Rows", index=False)
         product_df.to_excel(writer, sheet_name="By Product", index=False)
+        monthly_df.to_excel(writer, sheet_name="By Month", index=False)
 
     format_workbook(output)
     return output
@@ -295,6 +316,20 @@ def format_workbook(path: Path) -> None:
                                          max_row=products.max_row))
         revenue.height, revenue.width = 8, 16
         products.add_chart(revenue, "F2")
+
+    monthly = wb["By Month"]
+    if monthly.max_row > 1:
+        trend = LineChart()
+        trend.title = "Revenue by month"
+        trend.legend = None
+        trend.y_axis.title = "Revenue"
+        trend.add_data(Reference(monthly, min_col=3, min_row=2,
+                                 max_row=monthly.max_row),
+                       titles_from_data=False)
+        trend.set_categories(Reference(monthly, min_col=1, min_row=2,
+                                       max_row=monthly.max_row))
+        trend.height, trend.width = 8, 16
+        monthly.add_chart(trend, "F2")
 
     wb.save(path)
 

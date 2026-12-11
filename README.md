@@ -8,12 +8,34 @@
 ![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12-3776AB?logo=python&logoColor=white)
 ![pandas](https://img.shields.io/badge/pandas-3.x-150458?logo=pandas&logoColor=white)
 ![openpyxl](https://img.shields.io/badge/openpyxl-3.1-217346?logo=microsoftexcel&logoColor=white)
+![version](https://img.shields.io/badge/version-v1.1-1F4E78)
 
 **🌐 Language:** **English** · [Русский](README.ru.md) · [Қазақша](README.kk.md)
 
 </div>
 
 ---
+
+## 🆕 What's new
+
+<details open>
+<summary><b>v1.1</b></summary>
+
+- New **By Month** sheet: orders, revenue and average order value per month
+- *Revenue by month* line chart
+- Tests for the monthly summary
+
+</details>
+
+<details>
+<summary><b>v1.0</b></summary>
+
+- CLI with exit codes
+- Phone normalization, duplicate report
+- **By Product** sheet with revenue chart
+- Dashboard chart, extended tests
+
+</details>
 
 ## 📌 The problem
 
@@ -39,6 +61,7 @@ Small businesses often receive spreadsheets with duplicate orders, inconsistent 
 | **Clean Data** | Validated orders with real Excel dates, currency formatting, and filters |
 | **Invalid Rows** | Rejected rows with the reason highlighted in red |
 | **By Product** | Orders, units, and revenue per product, with a *Revenue by product* chart |
+| **By Month** | Orders, revenue, and average order value per month, with a *Revenue by month* line chart |
 
 ## 🚀 Quick start
 

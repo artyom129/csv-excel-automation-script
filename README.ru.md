@@ -8,12 +8,34 @@
 ![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12-3776AB?logo=python&logoColor=white)
 ![pandas](https://img.shields.io/badge/pandas-3.x-150458?logo=pandas&logoColor=white)
 ![openpyxl](https://img.shields.io/badge/openpyxl-3.1-217346?logo=microsoftexcel&logoColor=white)
+![version](https://img.shields.io/badge/version-v1.1-1F4E78)
 
 **🌐 Язык:** [English](README.md) · **Русский** · [Қазақша](README.kk.md)
 
 </div>
 
 ---
+
+## 🆕 Что нового
+
+<details open>
+<summary><b>v1.1</b></summary>
+
+- Новый лист **By Month**: заказы, выручка и средний чек по месяцам
+- Линейный график *Revenue by month*
+- Тесты для помесячной сводки
+
+</details>
+
+<details>
+<summary><b>v1.0</b></summary>
+
+- CLI с кодами выхода
+- Нормализация телефонов, отчёт о дубликатах
+- Лист **By Product** с графиком выручки
+- График на дашборде, расширенные тесты
+
+</details>
 
 ## 📌 Проблема
 
@@ -39,6 +61,7 @@
 | **Clean Data** | Проверенные заказы с настоящими датами Excel, денежным форматом и фильтрами |
 | **Invalid Rows** | Отклонённые строки, причина выделена красным |
 | **By Product** | Заказы, штуки и выручка по каждому товару, график *Revenue by product* |
+| **By Month** | Заказы, выручка и средний чек по месяцам, линейный график *Revenue by month* |
 
 ## 🚀 Быстрый старт
 

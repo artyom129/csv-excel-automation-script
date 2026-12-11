@@ -8,12 +8,34 @@
 ![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12-3776AB?logo=python&logoColor=white)
 ![pandas](https://img.shields.io/badge/pandas-3.x-150458?logo=pandas&logoColor=white)
 ![openpyxl](https://img.shields.io/badge/openpyxl-3.1-217346?logo=microsoftexcel&logoColor=white)
+![version](https://img.shields.io/badge/version-v1.1-1F4E78)
 
 **🌐 Тіл:** [English](README.md) · [Русский](README.ru.md) · **Қазақша**
 
 </div>
 
 ---
+
+## 🆕 Не жаңа
+
+<details open>
+<summary><b>v1.1</b></summary>
+
+- Жаңа **By Month** парағы: ай сайынғы тапсырыстар, түсім және орташа чек
+- *Revenue by month* сызықтық диаграммасы
+- Айлық жиынтыққа арналған тесттер
+
+</details>
+
+<details>
+<summary><b>v1.0</b></summary>
+
+- Шығу кодтары бар CLI
+- Телефондарды қалыпқа келтіру, қайталанулар есебі
+- Түсім диаграммасы бар **By Product** парағы
+- Дашборд диаграммасы, кеңейтілген тесттер
+
+</details>
 
 ## 📌 Мәселе
 
@@ -39,6 +61,7 @@
 | **Clean Data** | Excel-дің нақты күндері, ақша пішімі және сүзгілері бар тексерілген тапсырыстар |
 | **Invalid Rows** | Қабылданбаған жолдар, себебі қызыл түспен белгіленеді |
 | **By Product** | Әр тауар бойынша тапсырыстар, дана саны және түсім, *Revenue by product* диаграммасы |
+| **By Month** | Ай сайынғы тапсырыстар, түсім және орташа чек, *Revenue by month* сызықтық диаграммасы |
 
 ## 🚀 Жылдам бастау
 
